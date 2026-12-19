@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ALCPT Practice — اختبارات تفاعلية</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#121936; --card:#1a2347; --card2:#243063;
+    --ink:#e8ecf7; --muted:#8a94b8; --brand:#6ea8ff; --brand2:#4c8dff;
+    --purple:#c084fc; --ok:#22c55e; --amber:#fbbf24; --line:#2b3666;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#1b2555 0%,#0b1020 60%);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7;min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px}
+
+  /* Hero */
+  .hero{text-align:center;padding:60px 10px 30px}
+  .hero .badge{display:inline-block;background:rgba(108,168,255,.12);color:var(--brand);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.5px;margin-bottom:18px;border:1px solid rgba(108,168,255,.3)}
+  .hero h1{margin:0;font-size:44px;background:linear-gradient(135deg,#8ab6ff,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-1px}
+  .hero p{margin:14px auto 0;color:var(--muted);font-size:16px;max-width:580px;line-height:1.7}
+
+  /* Stats row */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;max-width:620px;margin:30px auto 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+  .stat .n{font-size:28px;font-weight:900;color:var(--brand)}
+  .stat .l{color:var(--muted);font-size:12px;margin-top:2px}
+
+  /* Section headers */
+  .section-title{display:flex;align-items:center;gap:12px;margin:50px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .section-title .ico{font-size:28px}
+  .section-title h2{margin:0;font-size:22px;font-weight:700}
+  .section-title .sub{color:var(--muted);font-size:14px;margin-right:auto}
+
+  /* Big action cards (reading all, listening all, mixed) */
+  .big-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:10px}
+  .big-card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:24px;text-decoration:none;color:var(--ink);transition:all .2s;position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:170px}
+  .big-card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 0%,rgba(108,168,255,.08) 100%);opacity:0;transition:opacity .2s}
+  .big-card:hover{border-color:var(--brand);transform:translateY(-4px);box-shadow:0 20px 40px rgba(108,168,255,.2)}
+  .big-card:hover::before{opacity:1}
+  .big-card .icon{font-size:40px;line-height:1;margin-bottom:12px}
+  .big-card .t{font-size:20px;font-weight:700;margin-bottom:6px}
+  .big-card .d{color:var(--muted);font-size:14px;flex:1}
+  .big-card .cta{margin-top:12px;color:var(--brand);font-size:14px;font-weight:700}
+  .big-card.purple{background:linear-gradient(135deg,rgba(192,132,252,.1),rgba(108,168,255,.1));border-color:rgba(192,132,252,.4)}
+  .big-card.purple .icon{color:var(--purple)}
+  .big-card.green{background:linear-gradient(135deg,rgba(34,197,94,.1),rgba(108,168,255,.1));border-color:rgba(34,197,94,.4)}
+  .big-card.green .icon{color:var(--ok)}
+  .big-card.amber{background:linear-gradient(135deg,rgba(251,191,36,.1),rgba(108,168,255,.1));border-color:rgba(251,191,36,.4)}
+  .big-card.amber .icon{color:var(--amber)}
+
+  /* Form grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);transition:all .18s;position:relative;overflow:hidden;text-align:center}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--purple));opacity:0;transition:opacity .18s}
+  .card:hover{border-color:var(--brand);transform:translateY(-3px);box-shadow:0 15px 30px rgba(108,168,255,.2)}
+  .card:hover::before{opacity:1}
+  .card .num{font-size:44px;font-weight:900;background:linear-gradient(135deg,var(--brand),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .card .label{color:var(--muted);font-size:13px;margin-top:4px}
+  .card .meta{color:var(--muted);font-size:11px;margin-top:8px}
+
+  /* Features */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+  .feat .fi{font-size:24px;flex-shrink:0;width:42px;height:42px;background:rgba(108,168,255,.1);border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .feat .ft{font-weight:700;font-size:15px;margin-bottom:4px}
+  .feat .fd{color:var(--muted);font-size:13px;line-height:1.5}
+
+  footer{text-align:center;color:var(--muted);padding:40px 20px 30px;font-size:13px;border-top:1px solid var(--line);margin-top:50px}
+  footer a{color:var(--brand);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="badge">ALCPT PRACTICE</div>
+    <h1>اختبارات تفاعلية احترافية</h1>
+    <p>تدرّب على نماذج ALCPT 70-80 مع الصوت الأصلي، الترجمة الفورية لأي كلمة، والمرادفات — كل شي في مكان واحد منظّم.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">10</div><div class="l">نماذج</div></div>
+      <div class="stat"><div class="n">1000</div><div class="l">سؤال</div></div>
+      <div class="stat"><div class="n">657</div><div class="l">صوت</div></div>
+      <div class="stat"><div class="n">∞</div><div class="l">كلمات قابلة للترجمة</div></div>
+    </div>
+  </section>
+
+  <!-- COMBINED TRAINING -->
+  <div class="section-title">
+    <span class="ico">🔥</span>
+    <h2>التدريب المكثّف</h2>
+    <span class="sub">أسئلة من كل الفورمات في اختبار واحد</span>
+  </div>
+  <div class="big-cards">
+    <a class="big-card purple" href="combined.html?section=reading">
+      <div class="icon">📖</div>
+      <div class="t">قسم القراءة الشامل</div>
+      <div class="d">كل أسئلة Reading من 10 فورمات (340 سؤال). اختبر نفسك على المفردات والقواعد كاملة.</div>
+      <div class="cta">ابدأ التدريب ←</div>
+    </a>
+    <a class="big-card green" href="combined.html?section=listening">
+      <div class="icon">🎧</div>
+      <div class="t">قسم الاستماع الشامل</div>
+      <div class="d">كل أسئلة Listening (657 سؤال صوتي). درّب أذنك على اللهجات والسرعات المختلفة.</div>
+      <div class="cta">ابدأ التدريب ←</div>
+    </a>
+    <a class="big-card amber" href="combined.html?section=all">
+      <div class="icon">🎲</div>
+      <div class="t">اختبار عشوائي كامل</div>
+      <div class="d">1000 سؤال من كل الفورمات بترتيب عشوائي. اختبر مستواك الحقيقي.</div>
+      <div class="cta">ابدأ التدريب ←</div>
+    </a>
+  </div>
+
+  <!-- INDIVIDUAL FORMS -->
+  <div class="section-title">
+    <span class="ico">📚</span>
+    <h2>الفورمات الفردية</h2>
+    <span class="sub">كل فورم يحتوي 100 سؤال كاملة</span>
+  </div>
+  <div class="grid">
+    <a class="card" href="form-70/"><div class="num">70</div><div class="label">ALCPT Form</div><div class="meta">🎧 66 · 📖 34</div></a>
+    <a class="card" href="form-72/"><div class="num">72</div><div class="label">ALCPT Form</div><div class="meta">🎧 66 · 📖 34</div></a>
+    <a class="card" href="form-73/"><div class="num">73</div><div class="label">ALCPT Form</div><div class="meta">🎧 66 · 📖 34</div></a>
+    <a class="card" href="form-74/"><div class="num">74</div><div class="label">ALCPT Form</div><div class="meta">🎧 66 · 📖 34</div></a>
+    <a class="card" href="form-75/"><div class="num">75</div><div class="label">ALCPT Form</div><div class="meta">🎧 65 · 📖 34</div></a>
+    <a class="card" href="form-76/"><div class="num">76</div><div class="label">ALCPT Form</div><div class="meta">🎧 66 · 📖 34</div></a>
+    <a class="card" href="form-77/"><div class="num">77</div><div class="label">ALCPT Form</div><div class="meta">🎧 66 · 📖 34</div></a>
+    <a class="card" href="form-78/"><div class="num">78</div><div class="label">ALCPT Form</div><div class="meta">🎧 65 · 📖 34</div></a>
+    <a class="card" href="form-79/"><div class="num">79</div><div class="label">ALCPT Form</div><div class="meta">🎧 66 · 📖 34</div></a>
+    <a class="card" href="form-80/"><div class="num">80</div><div class="label">ALCPT Form</div><div class="meta">🎧 65 · 📖 34</div></a>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="section-title">
+    <span class="ico">✨</span>
+    <h2>مميزات المنصة</h2>
+  </div>
+  <div class="features">
+    <div class="feat">
+      <div class="fi">🔤</div>
+      <div><div class="ft">ترجمة فورية لأي كلمة</div><div class="fd">اضغط على أي كلمة إنجليزية لترى معناها بالعربي + مرادفاتها في نافذة منبثقة.</div></div>
+    </div>
+    <div class="feat">
+      <div class="fi">🎧</div>
+      <div><div class="ft">تشغيل تلقائي للصوت</div><div class="fd">كل سؤال استماع يشغّل صوته تلقائياً عند الانتقال إليه.</div></div>
+    </div>
+    <div class="feat">
+      <div class="fi">📊</div>
+      <div><div class="ft">نتائج وإحصائيات</div><div class="fd">نسبة نجاحك، عدد الصحيح والخاطئ، ومراجعة تفصيلية لكل الإجابات.</div></div>
+    </div>
+    <div class="feat">
+      <div class="fi">🎲</div>
+      <div><div class="ft">تخصيص كامل</div><div class="fd">في التدريب المكثّف: اختر الفورمات، عدد الأسئلة، والترتيب (عشوائي/مرتب).</div></div>
+    </div>
+    <div class="feat">
+      <div class="fi">🌙</div>
+      <div><div class="ft">ثيم ليلي</div><div class="fd">تصميم داكن مريح للعين للجلسات الطويلة.</div></div>
+    </div>
+    <div class="feat">
+      <div class="fi">💾</div>
+      <div><div class="ft">محفوظ محلياً</div><div class="fd">الترجمات والمرادفات تُحفظ في متصفحك للوصول السريع لاحقاً.</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  مصدر الصوتيات: <a href="https://acelangvox.com">AceLangVox</a> &middot;
+  الترجمة: <a href="https://mymemory.translated.net">MyMemory</a> &middot;
+  المرادفات: <a href="https://dictionaryapi.dev">Free Dictionary API</a>
+</footer>
+</body>
+</html>

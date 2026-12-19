@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ALCPT Form 73 — اختبار تفاعلي</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#121936; --card:#1a2347; --card2:#243063;
+    --ink:#e8ecf7; --muted:#8a94b8; --brand:#6ea8ff; --brand2:#4c8dff;
+    --ok:#22c55e; --ok-bg:rgba(34,197,94,.15); --err:#ef4444; --err-bg:rgba(239,68,68,.15);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.12); --line:#2b3666;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#1b2555 0%,#0b1020 60%);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7;min-height:100vh}
+  .wrap{max-width:840px;margin:0 auto;padding:16px}
+  header{text-align:center;padding:20px 10px 10px}
+  header h1{margin:0;font-size:24px;background:linear-gradient(135deg,#8ab6ff,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{margin:6px 0 0;color:var(--muted);font-size:13px}
+  .back{display:inline-block;color:var(--brand);text-decoration:none;font-size:13px;margin-bottom:8px}
+  .back:hover{text-decoration:underline}
+  .loading{text-align:center;padding:40px;color:var(--muted)}
+  .error{background:var(--err-bg);border:1px solid var(--err);border-radius:12px;padding:16px;color:#fca5a5}
+  .start{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .start h2{margin:0 0 6px;font-size:20px;color:var(--brand)}
+  .start p{color:var(--muted);margin:0 0 18px;font-size:14px}
+  .modes{display:grid;gap:12px}
+  .mode{background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:all .18s;display:flex;gap:14px;align-items:center}
+  .mode:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:0 10px 24px rgba(108,168,255,.2)}
+  .mode .ico{font-size:26px;flex-shrink:0;width:46px;height:46px;background:rgba(108,168,255,.15);border-radius:12px;display:flex;align-items:center;justify-content:center}
+  .mode .t{font-weight:700;font-size:16px}
+  .mode .d{color:var(--muted);font-size:13px;margin-top:2px}
+  .progress{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;position:sticky;top:8px;backdrop-filter:blur(8px);z-index:10}
+  .progress .bar{flex:1;height:8px;background:var(--bg2);border-radius:99px;margin:0 14px;overflow:hidden}
+  .progress .fill{height:100%;background:linear-gradient(90deg,var(--brand),#c084fc);width:0%;transition:width .3s}
+  .progress .num{font-weight:700;color:var(--brand);font-size:14px;min-width:70px}
+  .progress .score{color:var(--muted);font-size:13px;min-width:60px;text-align:left;direction:ltr}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .qhead{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+  .num{background:linear-gradient(135deg,var(--brand),#c084fc);color:#fff;border-radius:999px;min-width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
+  .en{direction:ltr;text-align:left;color:#dbe4fb;font-size:16px;flex:1;font-weight:500}
+  .en .w{cursor:pointer;border-bottom:1px dotted transparent;padding:0 1px;border-radius:3px}
+  .en .w:hover{background:rgba(108,168,255,.2);border-bottom-color:var(--brand)}
+  audio{width:100%;margin:8px 0 12px;border-radius:12px;filter:invert(.85) hue-rotate(180deg)}
+  .noaudio{display:inline-block;background:var(--amber-bg);color:var(--amber);border:1px dashed var(--amber);border-radius:10px;padding:6px 12px;font-size:13px;margin:4px 0 10px}
+  .answers{display:grid;gap:9px;margin-top:10px}
+  .ans{border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg2);direction:ltr;text-align:left;font-size:14.5px;color:#dbe4fb;cursor:pointer;transition:all .15s;font-family:inherit}
+  .ans:hover{border-color:var(--brand);background:#1d294f}
+  .ans.correct{background:var(--ok-bg);border-color:var(--ok);color:#86efac}
+  .ans.correct::after{content:" ✓";color:var(--ok);font-weight:900}
+  .ans.wrong{background:var(--err-bg);border-color:var(--err);color:#fca5a5}
+  .ans.wrong::after{content:" ✗";color:var(--err);font-weight:900}
+  .ans.locked{cursor:default}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .btn{background:transparent;color:var(--brand);border:1px solid var(--brand);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px;font-family:inherit;transition:all .15s}
+  .btn:hover{background:var(--brand);color:#fff}
+  .btn.primary{background:linear-gradient(135deg,var(--brand),#c084fc);color:#fff;border:0;padding:12px 24px;font-size:15px}
+  .btn.ghost{background:transparent;color:var(--muted);border-color:var(--line)}
+  .btn.ghost:hover{background:var(--line);color:var(--ink)}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;margin:14px 0;text-align:center}
+  .result h2{margin:0 0 6px;font-size:22px}
+  .result .sub{color:var(--muted);margin:0 0 20px}
+  .ring{width:180px;height:180px;margin:10px auto 18px;position:relative}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .track{stroke:var(--bg2)} .ring .fill{stroke:url(#grad);transition:stroke-dashoffset 1s ease}
+  .ring .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+  .ring .lbl .pct{font-size:40px;font-weight:900}
+  .ring .lbl .cnt{color:var(--muted);font-size:13px;margin-top:4px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+  .stat{background:var(--bg2);border-radius:12px;padding:12px}
+  .stat .n{font-size:24px;font-weight:800} .stat .l{color:var(--muted);font-size:12px;margin-top:2px}
+  .stat.ok .n{color:var(--ok)} .stat.no .n{color:var(--err)} .stat.sk .n{color:var(--amber)}
+  /* Popup for word synonyms */
+  .popup{position:fixed;background:var(--card);border:2px solid var(--brand);border-radius:12px;padding:16px;max-width:360px;z-index:100;box-shadow:0 20px 50px rgba(0,0,0,.6);direction:ltr;text-align:left}
+  .popup h4{margin:0 0 8px;color:var(--brand);font-size:16px;text-transform:capitalize}
+  .popup .ar{direction:rtl;text-align:right;background:rgba(108,168,255,.1);border-radius:8px;padding:8px 10px;margin:8px 0;color:#c8d8ff;font-size:14px}
+  .popup .syn{color:#86efac;font-size:13px;line-height:1.6}
+  .popup .syn b{color:var(--amber);display:block;margin-top:6px;font-size:12px}
+  .popup .x{position:absolute;top:8px;left:8px;background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px}
+  .popup .x:hover{color:var(--ink)}
+  .popup .loading-syn{color:var(--muted);font-size:13px;font-style:italic}
+  footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ea8ff"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs>
+</svg>
+
+<div class="wrap">
+<header>
+  <a href="../" class="back">← الرجوع لقائمة الفورمات</a>
+  <h1>🎯 ALCPT Form 73</h1>
+  <p>اختبار تفاعلي &middot; اضغط أي كلمة إنجليزية لمعرفة معناها ومرادفاتها</p>
+</header>
+
+<div id="loading" class="loading">⏳ جاري تحميل الأسئلة...</div>
+
+<div id="start" class="start hidden">
+  <h2>👋 اختر نوع الاختبار</h2>
+  <p>استمع، ترجم، واختبر نفسك.</p>
+  <div class="modes">
+    <div class="mode" onclick="start('listening')">
+      <div class="ico">🎧</div>
+      <div><div class="t">الاستماع فقط</div><div class="d">قسم Listening</div></div>
+    </div>
+    <div class="mode" onclick="start('reading')">
+      <div class="ico">📖</div>
+      <div><div class="t">القراءة فقط</div><div class="d">قسم Reading</div></div>
+    </div>
+    <div class="mode" onclick="start('all')">
+      <div class="ico">🏆</div>
+      <div><div class="t">الاختبار الكامل</div><div class="d">100 سؤال</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="progress">
+    <div class="num" id="qnum">1 / 100</div>
+    <div class="bar"><div class="fill" id="pfill"></div></div>
+    <div class="score" id="pscore">✓ 0 · ✗ 0</div>
+  </div>
+  <div id="qbox"></div>
+  <div class="nav">
+    <button class="btn ghost" id="prevBtn" onclick="prev()">← السابق</button>
+    <div style="flex:1"></div>
+    <button class="btn ghost" onclick="finish()">إنهاء الآن</button>
+    <button class="btn primary" id="nextBtn" onclick="next()">التالي ←</button>
+  </div>
+</div>
+
+<div id="result" class="hidden">
+  <div class="result">
+    <h2 id="verdict">🎉 أحسنت!</h2>
+    <div class="sub" id="verdictSub"></div>
+    <div class="ring">
+      <svg width="180" height="180" viewBox="0 0 180 180">
+        <circle class="track" cx="90" cy="90" r="78" fill="none" stroke-width="14"/>
+        <circle class="fill" id="ringFill" cx="90" cy="90" r="78" fill="none" stroke-width="14" stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="490"/>
+      </svg>
+      <div class="lbl"><div class="pct" id="pctLabel">0%</div><div class="cnt" id="cntLabel">0 / 0</div></div>
+    </div>
+    <div class="stats">
+      <div class="stat ok"><div class="n" id="rCorrect">0</div><div class="l">صحيحة ✓</div></div>
+      <div class="stat no"><div class="n" id="rWrong">0</div><div class="l">خاطئة ✗</div></div>
+      <div class="stat sk"><div class="n" id="rSkip">0</div><div class="l">متروكة</div></div>
+    </div>
+    <div class="btns" style="justify-content:center">
+      <button class="btn primary" onclick="review()">📝 مراجعة الإجابات</button>
+      <button class="btn ghost" onclick="restart()">🔄 إعادة</button>
+    </div>
+  </div>
+</div>
+
+<div id="review" class="hidden">
+  <div class="start">
+    <h2>📝 مراجعة الإجابات</h2>
+    <button class="btn primary" onclick="restart()">🔄 اختبار جديد</button>
+  </div>
+  <div id="reviewBox"></div>
+</div>
+
+<footer>ALCPT Form 73 &middot; مصدر الصوت: AceLangVox &middot; المرادفات: dictionaryapi.dev + MyMemory</footer>
+</div>
+
+<script>
+let QS=[], active=[], idx=0, answers={};
+const synCache = JSON.parse(localStorage.getItem('synCache_v1')||'{}');
+
+async function load() {
+  try {
+    const r = await fetch('questions.json');
+    if (!r.ok) throw new Error('HTTP '+r.status);
+    QS = await r.json();
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('start').classList.remove('hidden');
+  } catch(e) {
+    document.getElementById('loading').innerHTML = `<div class="error">
+      <b>⚠️ لا يمكن تحميل الأسئلة.</b><br>
+      شغّل خادم محلي: <code>python -m http.server 8000</code> أو افتح الصفحة من GitHub Pages.<br>
+      <small style="color:var(--muted)">خطأ: ${e.message}</small>
+    </div>`;
+  }
+}
+load();
+
+function start(mode){
+  active = mode==='listening' ? QS.filter(q=>q.section==='listening')
+         : mode==='reading'   ? QS.filter(q=>q.section==='reading')
+         : QS;
+  idx = 0; answers = {};
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+
+function wrapWords(text){
+  return text.replace(/([a-zA-Z]+)/g, '<span class="w" onclick="showSyn(event, this)">$1</span>');
+}
+
+function render(){
+  const q = active[idx];
+  const picked = answers[idx];
+  const audioHtml = q.audio
+    ? `<audio controls preload="none" src="${q.audio}"></audio>`
+    : `<div class="noaudio">🔇 سؤال قراءة (بدون صوت)</div>`;
+  const optsHtml = q.options.map((o,i)=>{
+    let cls = 'ans';
+    if (picked !== undefined) {
+      cls += ' locked';
+      if (i===q.correct) cls+=' correct';
+      else if (i===picked) cls+=' wrong';
+    }
+    return `<div class="${cls}" onclick="pick(${i})">${wrapWords(escapeHtml(o))}</div>`;
+  }).join('');
+  document.getElementById('qbox').innerHTML = `
+    <div class="q">
+      <div class="qhead"><span class="num">${q.n}</span><div class="en">${wrapWords(escapeHtml(q.en))}</div></div>
+      ${audioHtml}
+      <div class="answers">${optsHtml}</div>
+    </div>`;
+  updateProgress();
+  document.getElementById('prevBtn').disabled = idx===0;
+  document.getElementById('prevBtn').style.opacity = idx===0 ? .4 : 1;
+  document.getElementById('nextBtn').textContent = idx===active.length-1 ? '🏁 إنهاء' : 'التالي ←';
+  // Auto-play the question audio
+  const au = document.querySelector('#qbox audio');
+  if (au) {
+    au.play().catch(e => {/* autoplay blocked - user must interact first */});
+  }
+}
+
+function pick(i){
+  if (answers[idx] !== undefined) return;
+  answers[idx] = i;
+  render();
+}
+
+function updateProgress(){
+  document.getElementById('qnum').textContent = `${idx+1} / ${active.length}`;
+  document.getElementById('pfill').style.width = ((idx+1)/active.length*100)+'%';
+  let ok=0, no=0;
+  Object.keys(answers).forEach(k=>{
+    if (answers[k]===active[k].correct) ok++; else no++;
+  });
+  document.getElementById('pscore').textContent = `✓ ${ok} · ✗ ${no}`;
+}
+
+function next(){ if (idx < active.length-1){ idx++; render(); window.scrollTo({top:0,behavior:'smooth'}); } else finish(); }
+function prev(){ if (idx>0){ idx--; render(); window.scrollTo({top:0,behavior:'smooth'}); } }
+
+function finish(){
+  let ok=0, no=0, sk=0;
+  active.forEach((q,k)=>{
+    if (answers[k]===undefined) sk++;
+    else if (answers[k]===q.correct) ok++;
+    else no++;
+  });
+  const total = active.length;
+  const pct = Math.round(ok/total*100);
+  document.getElementById('rCorrect').textContent = ok;
+  document.getElementById('rWrong').textContent = no;
+  document.getElementById('rSkip').textContent = sk;
+  document.getElementById('pctLabel').textContent = pct+'%';
+  document.getElementById('cntLabel').textContent = `${ok} / ${total}`;
+  const C=490, off=C-(C*pct/100);
+  setTimeout(()=>{document.getElementById('ringFill').setAttribute('stroke-dashoffset', off);},100);
+  let v,s;
+  if (pct>=90){v='🏆 ممتاز جداً!';s='أداء رائع!';}
+  else if (pct>=75){v='🎉 أداء جيد جداً!';s='نتيجة ممتازة.';}
+  else if (pct>=60){v='👍 أداء جيد';s='تحتاج مراجعة بعض الأسئلة.';}
+  else if (pct>=40){v='📚 يحتاج مراجعة';s='راجع الإجابات.';}
+  else {v='💪 لا تيأس!';s='المراجعة هي المفتاح.';}
+  document.getElementById('verdict').textContent = v;
+  document.getElementById('verdictSub').textContent = s;
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function review(){
+  const box = document.getElementById('reviewBox');
+  box.innerHTML = active.map((q,k)=>{
+    const picked = answers[k];
+    const audioHtml = q.audio ? `<audio controls preload="none" src="${q.audio}"></audio>` : `<div class="noaudio">🔇 قراءة</div>`;
+    const optsHtml = q.options.map((o,i)=>{
+      let cls='ans locked';
+      if (i===q.correct) cls+=' correct';
+      else if (i===picked) cls+=' wrong';
+      return `<div class="${cls}">${wrapWords(escapeHtml(o))}</div>`;
+    }).join('');
+    const status = picked===undefined ? '⚪ لم تُجب' : picked===q.correct ? '✅ صحيح' : '❌ خاطئ';
+    return `<div class="q">
+      <div class="qhead"><span class="num">${q.n}</span><div class="en">${wrapWords(escapeHtml(q.en))}</div></div>
+      <div style="font-size:13px;color:var(--muted);margin:4px 0 8px">${status}</div>
+      ${audioHtml}
+      <div class="answers">${optsHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('review').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function restart(){
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('review').classList.add('hidden');
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('start').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+async function showSyn(event, el){
+  event.stopPropagation();
+  const word = el.textContent.toLowerCase().trim();
+  if (!word || word.length < 2) return;
+  closeSyn();
+  const popup = document.createElement('div');
+  popup.className = 'popup';
+  popup.id = 'synPopup';
+  popup.innerHTML = `<button class="x" onclick="closeSyn()">✕</button>
+    <h4>${escapeHtml(word)}</h4>
+    <div id="synContent" class="loading-syn">⏳ جاري البحث...</div>`;
+  document.body.appendChild(popup);
+  const rect = el.getBoundingClientRect();
+  let top = rect.bottom + window.scrollY + 8;
+  let left = rect.left + window.scrollX;
+  if (left + 360 > window.innerWidth) left = window.innerWidth - 370;
+  if (left < 10) left = 10;
+  popup.style.top = top+'px';
+  popup.style.left = left+'px';
+  document.addEventListener('click', closeOnOutside);
+  await loadSyn(word);
+}
+
+async function loadSyn(word){
+  const content = document.getElementById('synContent');
+  if (!content) return;
+  // Check cache
+  if (synCache[word]) {
+    content.classList.remove('loading-syn');
+    content.innerHTML = synCache[word];
+    return;
+  }
+  let html = '';
+  // Fetch Arabic translation from MyMemory (free, no key)
+  try {
+    const tr = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|ar`);
+    const trj = await tr.json();
+    if (trj.responseData && trj.responseData.translatedText) {
+      html += `<div class="ar">🔤 ${escapeHtml(trj.responseData.translatedText)}</div>`;
+    }
+  } catch(e) {}
+  // Fetch synonyms from dictionaryapi.dev (free, no key)
+  try {
+    const sr = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
+    if (sr.ok) {
+      const sd = await sr.json();
+      const synMap = {};
+      const defs = [];
+      sd[0]?.meanings?.forEach(m => {
+        const pos = m.partOfSpeech;
+        m.synonyms?.forEach(s => { synMap[pos] = synMap[pos] || []; if (!synMap[pos].includes(s)) synMap[pos].push(s); });
+        m.definitions?.forEach(d => {
+          d.synonyms?.forEach(s => { synMap[pos] = synMap[pos] || []; if (!synMap[pos].includes(s)) synMap[pos].push(s); });
+          if (defs.length < 1 && d.definition) defs.push(`<b>${pos}:</b> ${escapeHtml(d.definition)}`);
+        });
+      });
+      if (defs.length) html += `<div class="syn">📖 ${defs.join('<br>')}</div>`;
+      const synParts = Object.entries(synMap).filter(([p,arr])=>arr.length).map(([p,arr]) => `<b>${p}:</b> ${arr.slice(0,8).join(', ')}`);
+      if (synParts.length) html += `<div class="syn">💡 ${synParts.join('<br>')}</div>`;
+    }
+  } catch(e) {}
+  if (!html) html = '<div class="syn">لم يتم العثور على معنى أو مرادفات.</div>';
+  // Cache
+  synCache[word] = html;
+  try { localStorage.setItem('synCache_v1', JSON.stringify(synCache)); } catch(e) {}
+  if (content) { content.classList.remove('loading-syn'); content.innerHTML = html; }
+}
+
+function closeSyn(){
+  const p = document.getElementById('synPopup');
+  if (p) p.remove();
+  document.removeEventListener('click', closeOnOutside);
+}
+
+function closeOnOutside(e){
+  const p = document.getElementById('synPopup');
+  if (p && !p.contains(e.target) && !e.target.classList.contains('w')) closeSyn();
+}
+
+function escapeHtml(s){ return (s+'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]); }
+</script>
+</body>
+</html>

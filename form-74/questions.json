@@ -1,0 +1,1502 @@
+[
+  {
+    "n": 1,
+    "section": "listening",
+    "en": "Mr. Davis is building a house what is he building?",
+    "audio": "audio/q01.m4a",
+    "options": [
+      "a place to work",
+      "a place to put his car",
+      "a place to live",
+      "a place to keep his supplies"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 2,
+    "section": "listening",
+    "en": "what must the passenger have to use this Airline?",
+    "audio": "audio/q02.m4a",
+    "options": [
+      "a coat",
+      "a ticket",
+      "a map",
+      "a suitcase"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 3,
+    "section": "listening",
+    "en": "I asked eight people to come to the meeting but Helen couldn't come. How many people came to the meeting?",
+    "audio": "audio/q03.m4a",
+    "options": [
+      "I was there too.",
+      "Seven were there.",
+      "It was on Saturday.",
+      "The meeting wasn't held."
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 4,
+    "section": "listening",
+    "en": "The woman made toast for breakfast what did she use?",
+    "audio": "audio/q04.m4a",
+    "options": [
+      "oranges",
+      "milk",
+      "eggs",
+      "bread"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 5,
+    "section": "listening",
+    "en": "Jackson Cooks all your meals for us what does he do?",
+    "audio": "audio/q05.m4a",
+    "options": [
+      "He buys the food.",
+      "He prepares the food",
+      "He sells the food.",
+      "He eats the food."
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 6,
+    "section": "listening",
+    "en": "The students enjoy ice cream?",
+    "audio": "audio/q06.m4a",
+    "options": [
+      "They like it.",
+      "They make it.",
+      "They sell it.",
+      "They buy it."
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 7,
+    "section": "listening",
+    "en": "Frank went to the station to catch the 8:30 Express to Trenton?",
+    "audio": "audio/q07.m4a",
+    "options": [
+      "He got on a plane",
+      "He got on a horse",
+      "He got on a bus",
+      "He got on a boat"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 8,
+    "section": "listening",
+    "en": "The instructor will bring up a new subject in class today?",
+    "audio": "audio/q08.m4a",
+    "options": [
+      "He will look up a new subject",
+      "He will dream up a new subject",
+      "He will introduce a new subject",
+      "He will finish a new subject"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 9,
+    "section": "listening",
+    "en": "School starts at O nine hundred and Murray is always on time?",
+    "audio": "audio/q09.m4a",
+    "options": [
+      "She always takes her time.",
+      "She always goes there by bus.",
+      "She always gets there on time.",
+      "She always has her watch."
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 10,
+    "section": "listening",
+    "en": "There's a discount on this TV. The TV is ______?",
+    "audio": "audio/q10.m4a",
+    "options": [
+      "on sale",
+      "expensive",
+      "broken",
+      "old-fashioned"
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 11,
+    "section": "listening",
+    "en": "Bob needs to do his laundry? He will use a ______________.",
+    "audio": "audio/q11.m4a",
+    "options": [
+      "washing machine",
+      "lawn mower",
+      "stove",
+      "refrigerator"
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 12,
+    "section": "listening",
+    "en": "John had a big dinner a few minutes ago is he hungry now?",
+    "audio": "audio/q12.m4a",
+    "options": [
+      "Yes, he isn’t",
+      "No, he is",
+      "Yes, he has dinner",
+      "No, he isn't"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 13,
+    "section": "listening",
+    "en": "Is this seat taken?",
+    "audio": "audio/q13.m4a",
+    "options": [
+      "Is this seat being used?",
+      "Is this seat movable?",
+      "Has this seat been removed?",
+      "Is this seat being carried away?"
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 14,
+    "section": "listening",
+    "en": "What courses are you taking this year?",
+    "audio": "audio/q14.m4a",
+    "options": [
+      "I am studying at night.",
+      "This is my third year.",
+      "I am going to the university.",
+      "I am studying mathematics and English."
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 15,
+    "section": "listening",
+    "en": "why do people talk?",
+    "audio": "audio/q15.m4a",
+    "options": [
+      "to practice writing",
+      "to make noise",
+      "to communicate",
+      "to travel"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 16,
+    "section": "listening",
+    "en": "Bill cannot run as fast as Bob why doesn't Bill run as fast as Bob?",
+    "audio": "audio/q16.m4a",
+    "options": [
+      "He isn't allowed to",
+      "He isn't able to",
+      "He isn't supposed to",
+      "He doesn't have a bicycle"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 17,
+    "section": "listening",
+    "en": "Is that Mary's voice?",
+    "audio": "audio/q17.m4a",
+    "options": [
+      "Yes, I see it",
+      "Yes, she bought it yesterday",
+      "Yes, I hear her",
+      "yes, would you like to use it?"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 18,
+    "section": "listening",
+    "en": "Jerry asked. whose pen is this? what did he want to know?",
+    "audio": "audio/q18.m4a",
+    "options": [
+      "the color of the pen",
+      "what the pen cost",
+      "the owner of the pen",
+      "when the pen was lost"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 19,
+    "section": "listening",
+    "en": "Mr. Leslie's job is to regulate the machines what does Mr. Leslie do?",
+    "audio": "audio/q19.m4a",
+    "options": [
+      "He oils the machines.",
+      "He controls the machines.",
+      "He makes the machines.",
+      "He sells the machines."
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 20,
+    "section": "listening",
+    "en": "The student went to the beach and got a severe burn what caused the burn?",
+    "audio": "audio/q20.m4a",
+    "options": [
+      "exposure to the sand",
+      "exposure to the sea",
+      "exposure to the surf",
+      "exposure to the sun"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 21,
+    "section": "listening",
+    "en": "Jill bought a new battery for her car. What was the battery for?",
+    "audio": "audio/q21.m4a",
+    "options": [
+      "to put on the wheels",
+      "to keep the car warm",
+      "to make the seat soft",
+      "to help start the car"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 22,
+    "section": "listening",
+    "en": "If a man says that perhaps he will come. What does he mean?",
+    "audio": "audio/q22.m4a",
+    "options": [
+      "He may or may not come.",
+      "He can't come.",
+      "He doesn't want to come.",
+      "He definitely will come."
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 23,
+    "section": "listening",
+    "en": "Why couldn't the pilot see the runway?",
+    "audio": "audio/q23.m4a",
+    "options": [
+      "Visibility was very poor.",
+      "It was a nice day.",
+      "The pilot needed goggles.",
+      "The pilot was in good shape."
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 24,
+    "section": "listening",
+    "en": "John works at a cleaners what does he do there?",
+    "audio": "audio/q24.m4a",
+    "options": [
+      "He cleans shoes",
+      "He cleans dishes",
+      "He cleans clothes",
+      "He cleans cars"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 25,
+    "section": "listening",
+    "en": "Ernie arrived just in time for the meeting. When did he arrive?",
+    "audio": "audio/q25.m4a",
+    "options": [
+      "long before the meeting started",
+      "right when the meeting started",
+      "a little after the meeting started",
+      "long after the meeting started"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 26,
+    "section": "listening",
+    "en": "He often studies his lesson?",
+    "audio": "audio/q26.m4a",
+    "options": [
+      "Frequently",
+      "once in a while",
+      "rarely.",
+      "sometimes."
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 27,
+    "section": "listening",
+    "en": "Tom never seems to have enough money on the other hand William always has enough?",
+    "audio": "audio/q27.m4a",
+    "options": [
+      "William doesn't have plenty of money",
+      "Tom always has lots of money",
+      "Tom doesn't have a sufficient amount of money",
+      "both have plenty of money"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 28,
+    "section": "listening",
+    "en": "I go to school because it is compulsory.",
+    "audio": "audio/q28.m4a",
+    "options": [
+      "It is required.",
+      "It is interesting.",
+      "Boys and girls go together.",
+      "It is free for me."
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 29,
+    "section": "listening",
+    "en": "how can I get to the hospital?",
+    "audio": "audio/q29.m4a",
+    "options": [
+      "you can get a doctor there",
+      "yes, if you need to go",
+      "its open twenty-four hours a day",
+      "turn right and drive for two miles"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 30,
+    "section": "listening",
+    "en": "the barber said to Henry your next what did he mean?",
+    "audio": "audio/q30.m4a",
+    "options": [
+      "that he could come the next day",
+      "that Henry was next to him",
+      "that he had finished cutting Henry's hair",
+      "that he was ready to cut Henry's hair"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 31,
+    "section": "listening",
+    "en": "Jane lives in Evanston which is a suburb of Chicago where does Jane live?",
+    "audio": "audio/q31.m4a",
+    "options": [
+      "close to Evanston",
+      "close to Chicago",
+      "in the center of Chicago",
+      "in neither Evanston nor Chicago"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 32,
+    "section": "listening",
+    "en": "Which is a fluid?",
+    "audio": "audio/q32.m4a",
+    "options": [
+      "fire.",
+      "a water pipe",
+      "a car",
+      "water."
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 33,
+    "section": "listening",
+    "en": "There are many defects in this mechanism. what is the condition of this mechanism?",
+    "audio": "audio/q33.m4a",
+    "options": [
+      "poor",
+      "processed",
+      "excellent",
+      "effective"
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 34,
+    "section": "listening",
+    "en": "Tom picked out of head what did he do?",
+    "audio": "audio/q34.m4a",
+    "options": [
+      "He cleaned it.",
+      "He selected on.",
+      "He collected it.",
+      "He carried it."
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 35,
+    "section": "listening",
+    "en": "My trousers are completely worn out what should I do with them?",
+    "audio": "audio/q35.m4a",
+    "options": [
+      "polish them.",
+      "put laces in them",
+      "throw them away",
+      "got them stretched."
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 36,
+    "section": "listening",
+    "en": "The student speaks English fluently?",
+    "audio": "audio/q36.m4a",
+    "options": [
+      "He speaks a little English.",
+      "He speaks English fairly well.",
+      "He speaks English poorly.",
+      "He speaks English very well."
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 37,
+    "section": "listening",
+    "en": "Miss hail sets a good example?",
+    "audio": "audio/q37.m4a",
+    "options": [
+      "people laugh at her",
+      "people talk about her",
+      "people dislike her",
+      "people do as she does"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 38,
+    "section": "listening",
+    "en": "I watched the men build a racecar?",
+    "audio": "audio/q38.m4a",
+    "options": [
+      "They rode in the car.",
+      "They constructed the car.",
+      "They put gas in the car",
+      "They drove it to town."
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 39,
+    "section": "listening",
+    "en": "He distributed the newspapers to the students?",
+    "audio": "audio/q39.m4a",
+    "options": [
+      "He read the newspapers to the students.",
+      "He gave a newspaper to each student.",
+      "He gave all the newspapers to one student.",
+      "He showed the newspapers to the students"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 40,
+    "section": "listening",
+    "en": "she slipped on the side walk?",
+    "audio": "audio/q40.m4a",
+    "options": [
+      "The walk was clean.",
+      "The walk was label",
+      "The walk was icy.",
+      "The walk was paved."
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 41,
+    "section": "listening",
+    "en": "Peter folded the paper carefully?",
+    "audio": "audio/q41.m4a",
+    "options": [
+      "He put it away.",
+      "He doubled it over.",
+      "He cleaned it up.",
+      "He read it again."
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 42,
+    "section": "listening",
+    "en": "There was an explosion at the refinery?",
+    "audio": "audio/q42.m4a",
+    "options": [
+      "Some workers were injured.",
+      "Some workers were hired.",
+      "Some workers were promoted.",
+      "Some workers were retired."
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 43,
+    "section": "listening",
+    "en": "I asked the captain for some time off but I was turned down?",
+    "audio": "audio/q43.m4a",
+    "options": [
+      "I put the time down.",
+      "I was whirled around.",
+      "My request was rejected.",
+      "The captain asked for some time off."
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 44,
+    "section": "listening",
+    "en": "The man was working under the car where was he?",
+    "audio": "audio/q44.m4a",
+    "options": [
+      "beside it",
+      "inside of it.",
+      "beneath it",
+      "on top of it."
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 45,
+    "section": "listening",
+    "en": "Mr. Thomas is in the hospital he's pretty bad off?",
+    "audio": "audio/q45.m4a",
+    "options": [
+      "He is a bad patient",
+      "He wants time off",
+      "He has a pretty nurse",
+      "He is seriously ill"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 46,
+    "section": "listening",
+    "en": "Do you care about your job?",
+    "audio": "audio/q46.m4a",
+    "options": [
+      "Yes, I am careless.",
+      "Yes, I am conceited.",
+      "Yes, I am callous.",
+      "Yes, I am concerned."
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 47,
+    "section": "listening",
+    "en": "Mr. Kirk has a great deal of influence at the school what can mr.Kirk do?",
+    "audio": "audio/q47.m4a",
+    "options": [
+      "cook good food.",
+      "spend lots of money.",
+      "learn English easily.",
+      "ensure that his ideas are used"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 48,
+    "section": "listening",
+    "en": "Mr. Smith said that this is the longest Heat wave he can remember what did he mean by Heatwave?",
+    "audio": "audio/q48.m4a",
+    "options": [
+      "bad waves",
+      "hot water",
+      "hot weather",
+      "changing weather"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 49,
+    "section": "listening",
+    "en": "Mr. Samuels asked what stage are project was in what did he want to know?",
+    "audio": "audio/q49.m4a",
+    "options": [
+      "who would participate in the project.",
+      "why we were doing the project.",
+      "when the project would take place.",
+      "how far the project had progressed"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 50,
+    "section": "listening",
+    "en": "David forgot his lunch so I gave him half of mine?",
+    "audio": "audio/q50.m4a",
+    "options": [
+      "He has as much as I have now.",
+      "He has more than I have now.",
+      "He has all of it now.",
+      "He has less than I have now."
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 51,
+    "section": "listening",
+    "en": "The weather is fair?",
+    "audio": "audio/q51.m4a",
+    "options": [
+      "The sky will become dark",
+      "it is raining",
+      "it is cold",
+      "The sky is clear"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 52,
+    "section": "listening",
+    "en": "The driver stepped on the gas?",
+    "audio": "audio/q52.m4a",
+    "options": [
+      "He made the car go slower.",
+      "He checked the amount of gas.",
+      "He put his foot on the gas tank.",
+      "He made the car go faster."
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 53,
+    "section": "listening",
+    "en": "The students said, do you have any black ties for sale? the clerk said' I'm sorry, we just sold our last one?",
+    "audio": "audio/q53.m4a",
+    "options": [
+      "The clerk is selling the last one",
+      "The store has many black ties",
+      "The store is out of them now.",
+      "The store doesn’t handle black ties"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 54,
+    "section": "listening",
+    "en": "The Euphoria created by the political convention didn't last long? The ____________ didn't last.",
+    "audio": "audio/q54.m4a",
+    "options": [
+      "platform",
+      "exhilaration",
+      "candidacy",
+      "controversy"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 55,
+    "section": "listening",
+    "en": "Robert concealed the package?",
+    "audio": "audio/q55.m4a",
+    "options": [
+      "opend",
+      "mailed",
+      "hid",
+      "wrapped"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 56,
+    "section": "listening",
+    "en": "Dr Frank is a physicist from Germany.",
+    "audio": "audio/q56.m4a",
+    "options": [
+      "physician",
+      "technician",
+      "psychologist",
+      "scientist"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 57,
+    "section": "listening",
+    "en": "man: How is Paul? woman: They are taking his temperature now.",
+    "audio": "audio/q57.m4a",
+    "options": [
+      "if he broke a bone",
+      "if he has a fever",
+      "if he can see well",
+      "if he remember anything"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 58,
+    "section": "listening",
+    "en": "woman:  let's buy a camera for Bill. man: Good idea he like to take picture.",
+    "audio": "audio/q58.m4a",
+    "options": [
+      "colored pencils",
+      "paper and paint",
+      "a roll of film",
+      "a movie magazine"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 59,
+    "section": "listening",
+    "en": "man: can your son drive a car? woman: No, the law forbids him to do so before he is 16.",
+    "audio": "audio/q59.m4a",
+    "options": [
+      "his mother",
+      "driving regulations",
+      "a physical defect",
+      "fear of cars"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 60,
+    "section": "listening",
+    "en": "woman: Where are we going on our vacation? man: I don't know its up to you.",
+    "audio": "audio/q60.m4a",
+    "options": [
+      "She must make the decision.",
+      "She must go on a vacation.",
+      "She must go by herself.",
+      "She must stop bothering him"
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 61,
+    "section": "listening",
+    "en": "woman: What did you do yesterday? man: I listened to do the game.",
+    "audio": "audio/q61.m4a",
+    "options": [
+      "He heard the game on the radio.",
+      "He watched the game on television.",
+      "He went to see the game in person.",
+      "He played in the game for a while."
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 62,
+    "section": "listening",
+    "en": "man: Did you study your lessons last night? woman: yes, I studied them thoroughly",
+    "audio": "audio/q62.m4a",
+    "options": [
+      "She studied them in detail.",
+      "She studied a few pages.",
+      "She didn't study them at all.",
+      "She glanced at the lessons."
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 63,
+    "section": "listening",
+    "en": "woman: How do you like office work? man: I hate it I'd rather be outside.",
+    "audio": "audio/q63.m4a",
+    "options": [
+      "in an office",
+      "on a farm",
+      "In a library",
+      "in a bank"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 64,
+    "section": "listening",
+    "en": "man: Miss . Jenkins will you be able to take on a new job this week? woman: Yes sir man: good I'd like you to collaborate whit Mr. Cross on the Orwell contract? Ms. Jenkins will ____________ Mr. Cross.",
+    "audio": "audio/q64.m4a",
+    "options": [
+      "work under",
+      "replace",
+      "supervise",
+      "work with"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 65,
+    "section": "listening",
+    "en": "woman: Bob do you know Susie very well? man: Yeah, why do you ask? woman: I'm looking for a new roommate do you think she and I could get along? I don't know Susie really has a short fuse.  The man thinks Susie________________.",
+    "audio": "audio/q65.m4a",
+    "options": [
+      "would be too messy",
+      "is very unreliable",
+      "has a quick temper",
+      "will be leaving soon"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 66,
+    "section": "listening",
+    "en": "woman : Did you hear that? man:  Yeah, it sounded like a tire. woman: :  You'd better pull over?",
+    "audio": "audio/q66.m4a",
+    "options": [
+      "keep going",
+      "turn around",
+      "stop",
+      "yield"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 67,
+    "section": "reading",
+    "en": "He is trying ______________ some new words quickly.",
+    "audio": null,
+    "options": [
+      "to learn",
+      "learned",
+      "learns",
+      "has learned"
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 68,
+    "section": "reading",
+    "en": "The new student_______________________.",
+    "audio": null,
+    "options": [
+      "at all wasn't this morning in class",
+      "in class at all this morning wasn't",
+      "this morning at all wasn't in class",
+      "wasn't in class at all this morning"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 69,
+    "section": "reading",
+    "en": "Select the correct sentence.",
+    "audio": null,
+    "options": [
+      "He has to get from the repair shop this afternoon his watch.",
+      "He has to get this afternoon his watch from the repair shop.",
+      "He has to get his watch from the repair shop this afternoon.",
+      "He to get his watch has this afternoon from the repair shop."
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 70,
+    "section": "reading",
+    "en": "When he came to this country, he had to change many of his habits. He had to_______________.",
+    "audio": null,
+    "options": [
+      "write letters home",
+      "make adjustments",
+      "change his clothes frequently",
+      "interview the teachers"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 71,
+    "section": "reading",
+    "en": "A pharmacist is a person who____________________.",
+    "audio": null,
+    "options": [
+      "works at the farm",
+      "sells clothing",
+      "prepares medicines",
+      "works at the grocery store"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 72,
+    "section": "reading",
+    "en": "He was standing in back of the others.",
+    "audio": null,
+    "options": [
+      "between",
+      "beside",
+      "behind",
+      "besides"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 73,
+    "section": "reading",
+    "en": "This is a hazardous area.",
+    "audio": null,
+    "options": [
+      "safe",
+      "busy",
+      "comfortable",
+      "dangerous"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 74,
+    "section": "reading",
+    "en": "Joe got on the wrong bus this morning. Bill did too.",
+    "audio": null,
+    "options": [
+      "Bill missed the bus.",
+      "Joe rode on two buses.",
+      "Joe and Bill didn't take the right bus.",
+      "Bill didn't ride the bus this morning."
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 75,
+    "section": "reading",
+    "en": "Unfortunately, last night the team forfeited the game",
+    "audio": null,
+    "options": [
+      "can't",
+      "mustn't",
+      "shouldn't",
+      "couldn't"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 76,
+    "section": "reading",
+    "en": "The report was ready for _______________.",
+    "audio": null,
+    "options": [
+      "to print",
+      "printing",
+      "printed",
+      "be printed"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 77,
+    "section": "reading",
+    "en": "______________ of the tickets were very expensive",
+    "audio": null,
+    "options": [
+      "All",
+      "A little",
+      "Nothing",
+      "Much"
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 78,
+    "section": "reading",
+    "en": "There was a sudden flash of light.",
+    "audio": null,
+    "options": [
+      "strong",
+      "long",
+      "slow",
+      "quick"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 79,
+    "section": "reading",
+    "en": "Was it a long  journey?",
+    "audio": null,
+    "options": [
+      "story",
+      "trip",
+      "picture",
+      "time"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 80,
+    "section": "reading",
+    "en": "The survivors were located.",
+    "audio": null,
+    "options": [
+      "ones who killed",
+      "ones who were missing",
+      "ones who were alive",
+      "ones who were dead"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 81,
+    "section": "reading",
+    "en": "Your determination will bring you success.",
+    "audio": null,
+    "options": [
+      "firmness of purpose",
+      "study of grammar",
+      "better grades",
+      "physical strength"
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 82,
+    "section": "reading",
+    "en": "For billions of years, the sun, which is a large star, has been burning intensely without dissipating itself. The reason for this unique action is the performance of thermonuclear reaction, which gives off heat and energy without a great loss of fuel. The light and warmth that we enjoy each day are a result of the sun's thermonuclear reaction.",
+    "audio": null,
+    "options": [
+      "gets hotter",
+      "emits heat and energy",
+      "gets cooler",
+      "is dissipating intensely"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 83,
+    "section": "reading",
+    "en": "Mr. Smith had a slight accident. His accident was_____________.",
+    "audio": null,
+    "options": [
+      "not serious",
+      "very big",
+      "not fatal",
+      "not here"
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 84,
+    "section": "reading",
+    "en": "I __________ live here than in the center of the city.",
+    "audio": null,
+    "options": [
+      "might",
+      "must",
+      "have to",
+      "would rather"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 85,
+    "section": "reading",
+    "en": "All of the people contacted were to come to the meeting.",
+    "audio": null,
+    "options": [
+      "had been contacted",
+      "would be contacted",
+      "had contacted the others",
+      "should have contacted the others"
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 86,
+    "section": "reading",
+    "en": "We'll write him as soon as we___________ when we're going.",
+    "audio": null,
+    "options": [
+      "will know",
+      "knew",
+      "know",
+      "should know"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 87,
+    "section": "reading",
+    "en": "My friend is neither at home___________ in the library.",
+    "audio": null,
+    "options": [
+      "nor",
+      "and",
+      "for",
+      "or"
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 88,
+    "section": "reading",
+    "en": "This seaport carries on a great deal of  trade with other countries.",
+    "audio": null,
+    "options": [
+      "limited",
+      "important",
+      "some",
+      "much"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 89,
+    "section": "reading",
+    "en": "He didn't have an umbrella or a rain hat, so he had to _____________ his head to the weather.",
+    "audio": null,
+    "options": [
+      "expose",
+      "cover",
+      "allow",
+      "conceal"
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 90,
+    "section": "reading",
+    "en": "Today is the first day of spring and a _____________.",
+    "audio": null,
+    "options": [
+      "religious holiday",
+      "religion holiday",
+      "religiously holiday",
+      "holiday religion"
+    ],
+    "correct": 0,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 91,
+    "section": "reading",
+    "en": "You exert ____________ when you pull a lever.",
+    "audio": null,
+    "options": [
+      "attention",
+      "pressure",
+      "influence",
+      "authority"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 92,
+    "section": "reading",
+    "en": "Occasionally a language will not have a word to describe. a certain occurrence or new product. In such cases a word is often borrowed from another language. This borrowing is particularly common with scientific and technical terms.",
+    "audio": null,
+    "options": [
+      "a language may drop technical terms",
+      "new words can be added to languages by borrowing",
+      "all languages have words to describe certain occurrences",
+      "borrowing scientific terms is not common"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 93,
+    "section": "reading",
+    "en": "Mary has decided to take up art.",
+    "audio": null,
+    "options": [
+      "collect",
+      "study",
+      "teach",
+      "picture"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 94,
+    "section": "reading",
+    "en": "This washing machine has _________ nice features",
+    "audio": null,
+    "options": [
+      "some, a",
+      "the, a",
+      "a, the",
+      "some, the"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 95,
+    "section": "reading",
+    "en": "The mood of the times _____________ reflected In his poetry.",
+    "audio": null,
+    "options": [
+      "has",
+      "was",
+      "are",
+      "were"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 96,
+    "section": "reading",
+    "en": "Natural light is made ____________ various colors.",
+    "audio": null,
+    "options": [
+      "for",
+      "out to",
+      "up of",
+      "into"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 97,
+    "section": "reading",
+    "en": "We were able to achieve our goal.",
+    "audio": null,
+    "options": [
+      "define",
+      "increase",
+      "review",
+      "reach"
+    ],
+    "correct": 3,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 98,
+    "section": "reading",
+    "en": "In an era of increasing emphasis on the role of global military air power, it became necessary to increase the distances airplanes could travel. The propeller-driven airplane with its slow speed and limited range became largely obsolete. It was replaced by planes with supersonic speeds made possible through jet propulsion. Today, with the introduction of in-flight refueling, even planes like fighters and bombers have achieved much success in increasing their range capabilities. According to this paragraph, greater distances can be flown",
+    "audio": null,
+    "options": [
+      "jet propulsion",
+      "in-flight refueling",
+      "supersonic speeds",
+      "increasing air power"
+    ],
+    "correct": 1,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 99,
+    "section": "reading",
+    "en": "Pam 's husband was pulling her leg.",
+    "audio": null,
+    "options": [
+      "hurrying her",
+      "ridiculing her",
+      "teasing her",
+      "encouraging her"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  },
+  {
+    "n": 100,
+    "section": "reading",
+    "en": "Dick was very awkward.",
+    "audio": null,
+    "options": [
+      "intense",
+      "handsome",
+      "clumsy",
+      "amusing"
+    ],
+    "correct": 2,
+    "translation": "",
+    "explanation": ""
+  }
+]
