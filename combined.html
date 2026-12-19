@@ -81,6 +81,26 @@
   .popup .x{position:absolute;top:8px;left:8px;background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px}
   .popup .loading-syn{color:var(--muted);font-size:13px;font-style:italic}
   .hidden{display:none !important}
+  .helpBtn{background:rgba(251,191,36,.15);border:1px solid var(--amber);color:var(--amber);border-radius:999px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;padding:0;flex-shrink:0;transition:all .15s;font-family:inherit}
+  .helpBtn:hover{background:var(--amber);color:#0b1428;transform:scale(1.08)}
+  #helpPop{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--card);border:2px solid var(--amber);border-radius:16px;padding:20px;max-width:420px;width:90%;max-height:80vh;overflow-y:auto;z-index:200;box-shadow:0 20px 50px rgba(0,0,0,.7);direction:rtl;text-align:right}
+  #helpPop h4{margin:0 0 12px;color:var(--amber);font-size:17px}
+  #helpPop .section{margin:12px 0;padding:10px;background:rgba(255,255,255,.03);border-radius:10px}
+  #helpPop .section b{color:#c8d8ff;font-size:13px;display:block;margin-bottom:6px}
+  #helpPop .ar{color:#dbe4fb;font-size:15px;line-height:1.7}
+  #helpPop .eng{direction:ltr;display:inline-block;color:#86efac;font-weight:700;background:var(--ok-bg);border-radius:6px;padding:2px 8px;margin:4px 0}
+  #helpPop .hint{color:#dbe4fb;font-size:13.5px;line-height:1.7;margin:6px 0;padding:6px 10px;background:rgba(108,168,255,.08);border-right:3px solid var(--brand);border-radius:6px}
+  #helpPop .hint b{color:var(--amber);font-weight:700;display:inline;margin:0}
+  #helpPop .x{position:absolute;top:10px;left:10px;background:none;border:0;color:var(--muted);cursor:pointer;font-size:20px}
+  #helpPop .x:hover{color:var(--ink)}
+  #helpOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:199}
+  .ttsBtn{background:rgba(108,168,255,.15);border:1px solid var(--brand);color:var(--brand);border-radius:999px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;padding:0;flex-shrink:0;transition:all .15s;font-family:inherit}
+  .ttsBtn:hover{background:var(--brand);color:#fff;transform:scale(1.08)}
+  .ttsBtn.sm{width:26px;height:26px;font-size:12px}
+  .ttsBtn.playing{background:var(--brand);color:#fff;animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+  .ans{display:flex;align-items:center;gap:8px}
+  .ans .ansText{flex:1;direction:ltr;text-align:left}
   footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
 </style>
 </head>
@@ -96,6 +116,8 @@
   <p id="pageDesc">أسئلة من كل الفورمات 70-80</p>
 </header>
 
+<div id="helpOverlay" onclick="document.getElementById('helpPop').style.display='none';this.style.display='none'"></div>
+<div id="helpPop"></div>
 <div id="loading" class="loading">⏳ جاري تحميل الأسئلة من كل الفورمات...</div>
 
 <div id="start" class="start hidden">
@@ -271,6 +293,101 @@ function wrapWords(text){
   return text.replace(/([a-zA-Z]+)/g, '<span class="w" onclick="showSyn(event, this)">$1</span>');
 }
 
+// Text-to-speech
+let ttsVoice = null;
+function initVoice(){
+  const vs = speechSynthesis.getVoices();
+  ttsVoice = vs.find(v=>/en-US/i.test(v.lang) && /female|samantha|google/i.test(v.name))
+          || vs.find(v=>/en-US/i.test(v.lang))
+          || vs.find(v=>/^en/i.test(v.lang))
+          || vs[0];
+}
+if (typeof speechSynthesis !== 'undefined'){
+  initVoice();
+  speechSynthesis.onvoiceschanged = initVoice;
+}
+function tts(text, btn){
+  if (!text || typeof speechSynthesis === 'undefined') return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.9; u.pitch = 1;
+  if (ttsVoice) u.voice = ttsVoice;
+  if (btn){
+    btn.classList.add('playing');
+    u.onend = ()=> btn.classList.remove('playing');
+    u.onerror = ()=> btn.classList.remove('playing');
+  }
+  speechSynthesis.speak(u);
+}
+function ttsClick(ev, text){
+  ev.stopPropagation();
+  tts(text, ev.currentTarget);
+}
+
+// Translation + explanation
+const helpCache = JSON.parse(localStorage.getItem('helpCache_v1')||'{}');
+function saveHelpCache(){ try{ localStorage.setItem('helpCache_v1', JSON.stringify(helpCache)); }catch(e){} }
+
+async function translate(text){
+  if (helpCache[text]) return helpCache[text];
+  try {
+    const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ar`);
+    const j = await r.json();
+    const t = j?.responseData?.translatedText || '';
+    if (t){ helpCache[text] = t; saveHelpCache(); }
+    return t;
+  } catch(e){ return ''; }
+}
+
+function grammarHint(q){
+  const text = (q.en||'').toLowerCase();
+  const correct = (q.options[q.correct]||'').toLowerCase();
+  const hints = [];
+  if (/\byesterday\b|\blast (week|month|year|night|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\bago\b/.test(text))
+    hints.push('🕐 كلمة <b>yesterday / last / ago</b> تدل على الزمن <b>الماضي</b> (past tense).');
+  if (/\btomorrow\b|\bnext (week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\bwill\b/.test(text))
+    hints.push('🔮 كلمة <b>tomorrow / next / will</b> تدل على الزمن <b>المستقبل</b> (future).');
+  if (/\busually\b|\balways\b|\bevery day\b|\boften\b|\bsometimes\b|\brarely\b|\bnever\b/.test(text))
+    hints.push('🔁 كلمات <b>usually / always / every</b> تدل على <b>المضارع البسيط</b>.');
+  if (/\bnow\b|\bat the moment\b|\bcurrently\b|\bright now\b/.test(text))
+    hints.push('⏳ كلمات <b>now / currently</b> تدل على <b>المضارع المستمر</b> (ing).');
+  if (/\balready\b|\bjust\b|\byet\b|\bever\b|\bsince\b|\bfor (a|the|\d)/.test(text))
+    hints.push('✅ كلمات <b>already / just / yet / since / for</b> تدل على <b>المضارع التام</b> (have/has + v3).');
+  if (/\bhe\b|\bshe\b|\bit\b/.test(text) && /\bs$/.test(correct))
+    hints.push('👤 الفاعل <b>he/she/it</b> يحتاج فعل ينتهي بـ <b>s</b>.');
+  if (/\bcan\b|\bmust\b|\bshould\b|\bmight\b|\bcould\b|\bwould\b/.test(text))
+    hints.push('🔧 بعد الأفعال المساعدة يأتي الفعل في <b>المصدر بدون to</b>.');
+  if (/\bwant to\b|\bneed to\b|\blike to\b/.test(text))
+    hints.push('➡️ بعد <b>to</b> يأتي الفعل في المصدر.');
+  if (/\bthan\b/.test(text)) hints.push('⚖️ <b>than</b> تدل على <b>المقارنة</b> (comparative).');
+  if (/\bthe (most|best|worst)\b/.test(text)) hints.push('🏆 <b>the most / best</b> تدل على <b>التفضيل</b> (superlative).');
+  if (correct==='a'||correct==='an') hints.push('📝 <b>a</b> قبل الحرف الساكن، <b>an</b> قبل المتحرك (a,e,i,o,u).');
+  if (q.section==='listening') hints.push('🎧 سؤال استماع: اختر الرد الأنسب من حيث <b>المعنى والزمن</b>.');
+  if (!hints.length) hints.push('📌 اختر الإجابة الأقرب <b>معنى</b> و <b>تركيب نحوي</b> للجملة.');
+  return hints.map(h=>`<div class="hint">${h}</div>`).join('');
+}
+
+async function showHelp(ev){
+  ev.stopPropagation();
+  const q = active[idx];
+  const correct = q.options[q.correct];
+  const pop = document.getElementById('helpPop');
+  document.getElementById('helpOverlay').style.display='block';
+  pop.innerHTML = `
+    <button class="x" onclick="document.getElementById('helpPop').style.display='none';document.getElementById('helpOverlay').style.display='none'">✕</button>
+    <h4>💡 شرح السؤال</h4>
+    <div class="section"><b>السؤال بالعربي:</b><div class="ar" id="hQar">⏳ جاري الترجمة...</div></div>
+    <div class="section"><b>الإجابة الصحيحة:</b> <span class="eng">${escapeHtml(correct)}</span>
+      <div class="ar" id="hAar">⏳ جاري الترجمة...</div></div>
+    <div class="section"><b>سبب الاختيار:</b>${grammarHint(q)}</div>`;
+  pop.style.display='block';
+  const [qar, aar] = await Promise.all([translate(q.en), translate(correct)]);
+  const qel = document.getElementById('hQar');
+  const ael = document.getElementById('hAar');
+  if (qel) qel.textContent = qar || '—';
+  if (ael) ael.textContent = aar || '—';
+}
+
 function render(){
   const q = active[idx];
   const picked = answers[idx];
@@ -284,13 +401,17 @@ function render(){
       if (i===q.correct) cls+=' correct';
       else if (i===picked) cls+=' wrong';
     }
-    return `<div class="${cls}" onclick="pick(${i})">${wrapWords(escapeHtml(o))}</div>`;
+    const safeOpt = (o||'').replace(/'/g,"\\'");
+    return `<div class="${cls}" onclick="pick(${i})"><button class="ttsBtn sm" onclick="ttsClick(event, '${safeOpt}')" title="نطق">🔊</button><div class="ansText">${wrapWords(escapeHtml(o))}</div></div>`;
   }).join('');
+  const qSafe = (q.en||'').replace(/'/g,"\\'");
   document.getElementById('qbox').innerHTML = `
     <div class="q">
       <div class="qhead">
         <span class="num">${q.n}</span>
         <div class="en">${wrapWords(escapeHtml(q.en))}</div>
+        <button class="ttsBtn" onclick="ttsClick(event, '${qSafe}')" title="اقرأ السؤال">🔊</button>
+        <button class="helpBtn" onclick="showHelp(event)" title="شرح وترجمة">💡</button>
         <span class="srctag">F${q._form}</span>
       </div>
       ${audioHtml}
@@ -303,6 +424,9 @@ function render(){
   // Auto-play audio
   const au = document.querySelector('#qbox audio');
   if (au) au.play().catch(e => {});
+  if (picked !== undefined){
+    setTimeout(()=> tts(q.options[q.correct]), 250);
+  }
 }
 
 function pick(i){

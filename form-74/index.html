@@ -80,6 +80,26 @@
   .popup .x{position:absolute;top:8px;left:8px;background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px}
   .popup .x:hover{color:var(--ink)}
   .popup .loading-syn{color:var(--muted);font-size:13px;font-style:italic}
+  .helpBtn{background:rgba(251,191,36,.15);border:1px solid var(--amber);color:var(--amber);border-radius:999px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;padding:0;flex-shrink:0;transition:all .15s;font-family:inherit}
+  .helpBtn:hover{background:var(--amber);color:#0b1428;transform:scale(1.08)}
+  #helpPop{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--card);border:2px solid var(--amber);border-radius:16px;padding:20px;max-width:420px;width:90%;max-height:80vh;overflow-y:auto;z-index:200;box-shadow:0 20px 50px rgba(0,0,0,.7);direction:rtl;text-align:right}
+  #helpPop h4{margin:0 0 12px;color:var(--amber);font-size:17px}
+  #helpPop .section{margin:12px 0;padding:10px;background:rgba(255,255,255,.03);border-radius:10px}
+  #helpPop .section b{color:#c8d8ff;font-size:13px;display:block;margin-bottom:6px}
+  #helpPop .ar{color:#dbe4fb;font-size:15px;line-height:1.7}
+  #helpPop .eng{direction:ltr;display:inline-block;color:#86efac;font-weight:700;background:var(--ok-bg);border-radius:6px;padding:2px 8px;margin:4px 0}
+  #helpPop .hint{color:#dbe4fb;font-size:13.5px;line-height:1.7;margin:6px 0;padding:6px 10px;background:rgba(108,168,255,.08);border-right:3px solid var(--brand);border-radius:6px}
+  #helpPop .hint b{color:var(--amber);font-weight:700;display:inline;margin:0}
+  #helpPop .x{position:absolute;top:10px;left:10px;background:none;border:0;color:var(--muted);cursor:pointer;font-size:20px}
+  #helpPop .x:hover{color:var(--ink)}
+  #helpOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:199}
+  .ttsBtn{background:rgba(108,168,255,.15);border:1px solid var(--brand);color:var(--brand);border-radius:999px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;padding:0;flex-shrink:0;transition:all .15s;font-family:inherit}
+  .ttsBtn:hover{background:var(--brand);color:#fff;transform:scale(1.08)}
+  .ttsBtn.sm{width:26px;height:26px;font-size:12px}
+  .ttsBtn.playing{background:var(--brand);color:#fff;animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+  .ans{display:flex;align-items:center;gap:8px}
+  .ans .ansText{flex:1;direction:ltr;text-align:left}
   footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
   .hidden{display:none !important}
 </style>
@@ -96,6 +116,8 @@
   <p>اختبار تفاعلي &middot; اضغط أي كلمة إنجليزية لمعرفة معناها ومرادفاتها</p>
 </header>
 
+<div id="helpOverlay" onclick="document.getElementById('helpPop').style.display='none';this.style.display='none'"></div>
+<div id="helpPop"></div>
 <div id="loading" class="loading">⏳ جاري تحميل الأسئلة...</div>
 
 <div id="start" class="start hidden">
@@ -201,6 +223,103 @@ function wrapWords(text){
   return text.replace(/([a-zA-Z]+)/g, '<span class="w" onclick="showSyn(event, this)">$1</span>');
 }
 
+// Text-to-speech
+let ttsVoice = null;
+function initVoice(){
+  const vs = speechSynthesis.getVoices();
+  ttsVoice = vs.find(v=>/en-US/i.test(v.lang) && /female|samantha|google/i.test(v.name))
+          || vs.find(v=>/en-US/i.test(v.lang))
+          || vs.find(v=>/^en/i.test(v.lang))
+          || vs[0];
+}
+if (typeof speechSynthesis !== 'undefined'){
+  initVoice();
+  speechSynthesis.onvoiceschanged = initVoice;
+}
+function tts(text, btn){
+  if (!text || typeof speechSynthesis === 'undefined') return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.9; u.pitch = 1;
+  if (ttsVoice) u.voice = ttsVoice;
+  if (btn){
+    btn.classList.add('playing');
+    u.onend = ()=> btn.classList.remove('playing');
+    u.onerror = ()=> btn.classList.remove('playing');
+  }
+  speechSynthesis.speak(u);
+}
+function ttsClick(ev, text){
+  ev.stopPropagation();
+  tts(text, ev.currentTarget);
+}
+
+// Translation + explanation cache
+const helpCache = JSON.parse(localStorage.getItem('helpCache_v1')||'{}');
+function saveHelpCache(){ try{ localStorage.setItem('helpCache_v1', JSON.stringify(helpCache)); }catch(e){} }
+
+async function translate(text){
+  if (helpCache[text]) return helpCache[text];
+  try {
+    const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ar`);
+    const j = await r.json();
+    const t = j?.responseData?.translatedText || '';
+    if (t){ helpCache[text] = t; saveHelpCache(); }
+    return t;
+  } catch(e){ return ''; }
+}
+
+function grammarHint(q){
+  const text = (q.en||'').toLowerCase();
+  const correct = (q.options[q.correct]||'').toLowerCase();
+  const hints = [];
+  if (/\byesterday\b|\blast (week|month|year|night|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\bago\b/.test(text))
+    hints.push('\ud83d\udd50 \u0643\u0644\u0645\u0629 <b>yesterday / last / ago</b> \u062a\u062f\u0644 \u0639\u0644\u0649 \u0627\u0644\u0632\u0645\u0646 <b>\u0627\u0644\u0645\u0627\u0636\u064a</b> (past tense).');
+  if (/\btomorrow\b|\bnext (week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\bwill\b/.test(text))
+    hints.push('\ud83d\udd2e \u0643\u0644\u0645\u0629 <b>tomorrow / next / will</b> \u062a\u062f\u0644 \u0639\u0644\u0649 \u0627\u0644\u0632\u0645\u0646 <b>\u0627\u0644\u0645\u0633\u062a\u0642\u0628\u0644</b> (future).');
+  if (/\busually\b|\balways\b|\bevery day\b|\boften\b|\bsometimes\b|\brarely\b|\bnever\b/.test(text))
+    hints.push('\ud83d\udd01 \u0643\u0644\u0645\u0627\u062a <b>usually / always / every</b> \u062a\u062f\u0644 \u0639\u0644\u0649 <b>\u0627\u0644\u0645\u0636\u0627\u0631\u0639 \u0627\u0644\u0628\u0633\u064a\u0637</b> (simple present).');
+  if (/\bnow\b|\bat the moment\b|\bcurrently\b|\bright now\b/.test(text))
+    hints.push('\u23f3 \u0643\u0644\u0645\u0627\u062a <b>now / currently</b> \u062a\u062f\u0644 \u0639\u0644\u0649 <b>\u0627\u0644\u0645\u0636\u0627\u0631\u0639 \u0627\u0644\u0645\u0633\u062a\u0645\u0631</b> (present continuous, ing).');
+  if (/\balready\b|\bjust\b|\byet\b|\bever\b|\bsince\b|\bfor (a|the|\d)/.test(text))
+    hints.push('\u2705 \u0643\u0644\u0645\u0627\u062a <b>already / just / yet / since / for</b> \u062a\u062f\u0644 \u0639\u0644\u0649 <b>\u0627\u0644\u0645\u0636\u0627\u0631\u0639 \u0627\u0644\u062a\u0627\u0645</b> (present perfect, have/has + verb3).');
+  if (/\bhe\b|\bshe\b|\bit\b/.test(text) && /\bs$/.test(correct))
+    hints.push('\ud83d\udc64 \u0627\u0644\u0641\u0627\u0639\u0644 <b>he/she/it</b> \u064a\u062d\u062a\u0627\u062c \u0641\u0639\u0644 \u064a\u0646\u062a\u0647\u064a \u0628\u0640 <b>s</b> \u0641\u064a \u0627\u0644\u0645\u0636\u0627\u0631\u0639.');
+  if (/\bcan\b|\bmust\b|\bshould\b|\bmight\b|\bcould\b|\bwould\b/.test(text))
+    hints.push('\ud83d\udd27 \u0628\u0639\u062f \u0627\u0644\u0623\u0641\u0639\u0627\u0644 \u0627\u0644\u0645\u0633\u0627\u0639\u062f\u0629 (can/must/should) \u064a\u0623\u062a\u064a \u0627\u0644\u0641\u0639\u0644 \u0641\u064a <b>\u0627\u0644\u0645\u0635\u062f\u0631 \u0628\u062f\u0648\u0646 to</b>.');
+  if (/\bto $/.test(text) || /\bwant to\b|\bneed to\b|\blike to\b/.test(text))
+    hints.push('\u27a1\ufe0f \u0628\u0639\u062f <b>to</b> \u064a\u0623\u062a\u064a \u0627\u0644\u0641\u0639\u0644 \u0641\u064a \u0627\u0644\u0645\u0635\u062f\u0631 (infinitive).');
+  if (/\bat\b.*(?:morning|night|clock)/.test(text) || /\bon\b.*(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)/.test(text) || /\bin\b.*(?:january|february|march|april|may|june|july|august|september|october|november|december)/.test(text))
+    hints.push('\ud83d\udcc5 \u062d\u0631\u0648\u0641 \u0627\u0644\u062c\u0631 \u0644\u0644\u0632\u0645\u0646: <b>at</b> \u0644\u0644\u0633\u0627\u0639\u0627\u062a/\u0627\u0644\u0644\u064a\u0644\u060c <b>on</b> \u0644\u0644\u0623\u064a\u0627\u0645\u060c <b>in</b> \u0644\u0644\u0623\u0634\u0647\u0631/\u0627\u0644\u0633\u0646\u0648\u0627\u062a.');
+  if (/\bthan\b/.test(text)) hints.push('\u2696\ufe0f \u0643\u0644\u0645\u0629 <b>than</b> \u062a\u062f\u0644 \u0639\u0644\u0649 <b>\u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629</b> (comparative: -er / more).');
+  if (/\bthe (most|best|worst)\b/.test(text)) hints.push('\ud83c\udfc6 \u0643\u0644\u0645\u0629 <b>the most / best</b> \u062a\u062f\u0644 \u0639\u0644\u0649 <b>\u0627\u0644\u062a\u0641\u0636\u064a\u0644</b> (superlative: -est / the most).');
+  if (correct==='a' || correct==='an') hints.push('\ud83d\udcdd <b>a</b> \u0642\u0628\u0644 \u0627\u0644\u062d\u0631\u0641 \u0627\u0644\u0633\u0627\u0643\u0646\u060c <b>an</b> \u0642\u0628\u0644 \u0627\u0644\u062d\u0631\u0641 \u0627\u0644\u0645\u062a\u062d\u0631\u0643 (a,e,i,o,u).');
+  if (q.section==='listening') hints.push('\ud83c\udfa7 \u0633\u0624\u0627\u0644 \u0627\u0633\u062a\u0645\u0627\u0639: \u0627\u0633\u062a\u0645\u0639 \u0644\u0644\u062c\u0645\u0644\u0629 \u062b\u0645 \u0627\u062e\u062a\u0631 \u0627\u0644\u0631\u062f \u0627\u0644\u0623\u0646\u0633\u0628 \u0645\u0646 \u062d\u064a\u062b <b>\u0627\u0644\u0645\u0639\u0646\u0649 \u0648\u0627\u0644\u0632\u0645\u0646</b>.');
+  if (!hints.length) hints.push('\ud83d\udccc \u0627\u062e\u062a\u0631 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0623\u0642\u0631\u0628 <b>\u0645\u0639\u0646\u0649</b> \u0648 <b>\u062a\u0631\u0643\u064a\u0628 \u0646\u062d\u0648\u064a</b> \u0644\u0644\u062c\u0645\u0644\u0629.');
+  return hints.map(h=>`<div class="hint">${h}</div>`).join('');
+}
+
+async function showHelp(ev){
+  ev.stopPropagation();
+  const q = active[idx];
+  const correct = q.options[q.correct];
+  const pop = document.getElementById('helpPop');
+  document.getElementById('helpOverlay').style.display='block';
+  pop.innerHTML = `
+    <button class="x" onclick="document.getElementById('helpPop').style.display='none';document.getElementById('helpOverlay').style.display='none'">\u2715</button>
+    <h4>\ud83d\udca1 \u0634\u0631\u062d \u0627\u0644\u0633\u0624\u0627\u0644</h4>
+    <div class="section"><b>\u0627\u0644\u0633\u0624\u0627\u0644 \u0628\u0627\u0644\u0639\u0631\u0628\u064a:</b><div class="ar" id="hQar">\u23f3 \u062c\u0627\u0631\u064a \u0627\u0644\u062a\u0631\u062c\u0645\u0629...</div></div>
+    <div class="section"><b>\u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0635\u062d\u064a\u062d\u0629:</b> <span class="eng">${escapeHtml(correct)}</span>
+      <div class="ar" id="hAar">\u23f3 \u062c\u0627\u0631\u064a \u0627\u0644\u062a\u0631\u062c\u0645\u0629...</div></div>
+    <div class="section"><b>\u0633\u0628\u0628 \u0627\u0644\u0627\u062e\u062a\u064a\u0627\u0631:</b>${grammarHint(q)}</div>`;
+  pop.style.display='block';
+  const [qar, aar] = await Promise.all([translate(q.en), translate(correct)]);
+  const qel = document.getElementById('hQar');
+  const ael = document.getElementById('hAar');
+  if (qel) qel.textContent = qar || '\u2014';
+  if (ael) ael.textContent = aar || '\u2014';
+}
+
 function render(){
   const q = active[idx];
   const picked = answers[idx];
@@ -214,11 +333,18 @@ function render(){
       if (i===q.correct) cls+=' correct';
       else if (i===picked) cls+=' wrong';
     }
-    return `<div class="${cls}" onclick="pick(${i})">${wrapWords(escapeHtml(o))}</div>`;
+    const safeOpt = (o||'').replace(/"/g,'&quot;');
+    return `<div class="${cls}" onclick="pick(${i})"><button class="ttsBtn sm" onclick="ttsClick(event, '${safeOpt.replace(/'/g,"\\'")}')" title="نطق">🔊</button><div class="ansText">${wrapWords(escapeHtml(o))}</div></div>`;
   }).join('');
+  const qSafe = (q.en||'').replace(/'/g,"\\'");
   document.getElementById('qbox').innerHTML = `
     <div class="q">
-      <div class="qhead"><span class="num">${q.n}</span><div class="en">${wrapWords(escapeHtml(q.en))}</div></div>
+      <div class="qhead">
+        <span class="num">${q.n}</span>
+        <div class="en">${wrapWords(escapeHtml(q.en))}</div>
+        <button class="ttsBtn" onclick="ttsClick(event, '${qSafe}')" title="اقرأ السؤال">🔊</button>
+        <button class="helpBtn" onclick="showHelp(event)" title="شرح وترجمة">💡</button>
+      </div>
       ${audioHtml}
       <div class="answers">${optsHtml}</div>
     </div>`;
@@ -226,10 +352,14 @@ function render(){
   document.getElementById('prevBtn').disabled = idx===0;
   document.getElementById('prevBtn').style.opacity = idx===0 ? .4 : 1;
   document.getElementById('nextBtn').textContent = idx===active.length-1 ? '🏁 إنهاء' : 'التالي ←';
-  // Auto-play the question audio
+  // Auto-play the question audio (listening section)
   const au = document.querySelector('#qbox audio');
   if (au) {
-    au.play().catch(e => {/* autoplay blocked - user must interact first */});
+    au.play().catch(e => {/* autoplay blocked */});
+  }
+  // If already answered, auto-speak the correct answer
+  if (picked !== undefined){
+    setTimeout(()=> tts(q.options[q.correct]), 250);
   }
 }
 
