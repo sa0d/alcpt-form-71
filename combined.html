@@ -91,6 +91,11 @@
   #helpPop .eng{direction:ltr;display:inline-block;color:#86efac;font-weight:700;background:var(--ok-bg);border-radius:6px;padding:2px 8px;margin:4px 0}
   #helpPop .hint{color:#dbe4fb;font-size:13.5px;line-height:1.7;margin:6px 0;padding:6px 10px;background:rgba(108,168,255,.08);border-right:3px solid var(--brand);border-radius:6px}
   #helpPop .hint b{color:var(--amber);font-weight:700;display:inline;margin:0}
+  #helpPop .opt-row{background:rgba(255,255,255,.04);border-radius:8px;padding:8px 10px;margin:6px 0;border-right:3px solid #444}
+  #helpPop .opt-row.opt-ok{background:var(--ok-bg);border-right-color:var(--ok)}
+  #helpPop .opt-eng{direction:ltr;text-align:left;font-weight:700;color:#dbe4fb;font-size:14px}
+  #helpPop .opt-ar{color:#86efac;font-size:13px;margin:3px 0}
+  #helpPop .opt-type{font-size:12px;font-weight:600}
   #helpPop .x{position:absolute;top:10px;left:10px;background:none;border:0;color:var(--muted);cursor:pointer;font-size:20px}
   #helpPop .x:hover{color:var(--ink)}
   #helpOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:199}
@@ -339,31 +344,87 @@ async function translate(text){
   } catch(e){ return ''; }
 }
 
+// Detect word form from suffix
+function wordInfo(w){
+  const word = (w||'').trim().toLowerCase().replace(/[.,!?;:]$/,'');
+  const last = word.split(/\s+/).pop();
+  if (/ly$/.test(last) && last.length>3) return {type:'ظرف', hint:'يصف طريقة فعل (كيف؟)', color:'#fbbf24'};
+  if (/ous$|ful$|less$|ive$|al$|able$|ible$|ic$|ish$/.test(last)) return {type:'صفة', hint:'وصف لشيء أو شخص', color:'#86efac'};
+  if (/tion$|sion$|ment$|ness$|ity$|hood$|ship$|ance$|ence$/.test(last)) return {type:'اسم', hint:'شيء أو شخص أو مكان', color:'#6ea8ff'};
+  if (/ing$/.test(last)) return {type:'فعل مستمر (ing)', hint:'يحدث الآن', color:'#c084fc'};
+  if (/ed$/.test(last) && last.length>3) return {type:'فعل ماضي', hint:'حدث في الماضي', color:'#fca5a5'};
+  if (['is','am','are','was','were','be','been','being'].includes(last)) return {type:'فعل كون', hint:'to be', color:'#c084fc'};
+  if (['do','does','did','have','has','had','will','would','can','could','should','must','might','may'].includes(last)) return {type:'فعل مساعد', hint:'يساعد الفعل الرئيسي', color:'#c084fc'};
+  if (['a','an','the'].includes(last)) return {type:'أداة تعريف', hint:'a/an غير معرف، the معرف', color:'#9ca3af'};
+  if (['in','on','at','to','from','with','by','for','of','about','under','over'].includes(last)) return {type:'حرف جر', hint:'يربط كلمات', color:'#9ca3af'};
+  if (['he','she','it','they','we','you','i','him','her','them','us','me'].includes(last)) return {type:'ضمير', hint:'يحل محل الاسم', color:'#9ca3af'};
+  return {type:'كلمة', hint:'', color:'#dbe4fb'};
+}
+
+async function optionsBreakdown(q){
+  const rows = await Promise.all(q.options.map(async (opt,i)=>{
+    const info = wordInfo(opt);
+    const ar = await translate(opt);
+    const isCorrect = (i===q.correct);
+    const safeOpt = escapeHtml(opt);
+    const safeAr = escapeHtml(ar || '—');
+    return `<div class="opt-row ${isCorrect?'opt-ok':''}">
+      <div class="opt-eng">${isCorrect?'✅ ':''}${safeOpt}</div>
+      <div class="opt-ar">${safeAr}</div>
+      <div class="opt-type" style="color:${info.color}">${info.type}${info.hint?' — '+info.hint:''}</div>
+    </div>`;
+  }));
+  return rows.join('');
+}
+
 function grammarHint(q){
   const text = (q.en||'').toLowerCase();
   const correct = (q.options[q.correct]||'').toLowerCase();
+  const correctInfo = wordInfo(correct);
   const hints = [];
+
+  // Word-form pattern detection
+  const forms = q.options.map(wordInfo);
+  const uniqueTypes = [...new Set(forms.map(f=>f.type))];
+  if (uniqueTypes.length >= 3){
+    // Word-form question (vocab)
+    hints.push(`📚 <b>سؤال شكل الكلمة</b>: الخيارات نفس المعنى بس بأشكال مختلفة. المطلوب <b>${correctInfo.type}</b> لأنها اللي تناسب موقع الفراغ.`);
+    // Check if adjective before noun pattern
+    if (correctInfo.type==='صفة' && /\s[a-z]+\.?$/.test(text)){
+      hints.push(`💡 القاعدة البسيطة: <b>الصفة تجي قبل الاسم</b> (مثل: a big car = سيارة كبيرة).`);
+    }
+    if (correctInfo.type==='ظرف'){
+      hints.push(`💡 القاعدة البسيطة: <b>الظرف (-ly) يوصف الفعل</b> = كيف عمل الشي (quickly = بسرعة).`);
+    }
+    if (correctInfo.type==='اسم'){
+      hints.push(`💡 القاعدة البسيطة: <b>الاسم يجي بعد the/a/an</b> أو بعد حرف الجر (of, in, to).`);
+    }
+  }
+  // Tense markers
   if (/\byesterday\b|\blast (week|month|year|night|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\bago\b/.test(text))
-    hints.push('🕐 كلمة <b>yesterday / last / ago</b> تدل على الزمن <b>الماضي</b> (past tense).');
+    hints.push('🕐 شفت كلمة <b>yesterday / last / ago</b>؟ معناها الحدث <b>صار قبل</b> → استخدم الفعل الماضي (went, saw, did, was).');
   if (/\btomorrow\b|\bnext (week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\bwill\b/.test(text))
-    hints.push('🔮 كلمة <b>tomorrow / next / will</b> تدل على الزمن <b>المستقبل</b> (future).');
+    hints.push('🔮 شفت <b>tomorrow / next / will</b>؟ معناها الحدث <b>راح يصير</b> → استخدم will + فعل.');
   if (/\busually\b|\balways\b|\bevery day\b|\boften\b|\bsometimes\b|\brarely\b|\bnever\b/.test(text))
-    hints.push('🔁 كلمات <b>usually / always / every</b> تدل على <b>المضارع البسيط</b>.');
+    hints.push('🔁 شفت <b>usually / always / every</b>؟ معناها <b>عادة / دائماً</b> → استخدم المضارع البسيط (go, works, plays).');
   if (/\bnow\b|\bat the moment\b|\bcurrently\b|\bright now\b/.test(text))
-    hints.push('⏳ كلمات <b>now / currently</b> تدل على <b>المضارع المستمر</b> (ing).');
+    hints.push('⏳ شفت <b>now / currently</b>؟ معناها <b>الحين</b> → استخدم (is/are + فعل+ing) مثل is reading.');
   if (/\balready\b|\bjust\b|\byet\b|\bever\b|\bsince\b|\bfor (a|the|\d)/.test(text))
-    hints.push('✅ كلمات <b>already / just / yet / since / for</b> تدل على <b>المضارع التام</b> (have/has + v3).');
-  if (/\bhe\b|\bshe\b|\bit\b/.test(text) && /\bs$/.test(correct))
-    hints.push('👤 الفاعل <b>he/she/it</b> يحتاج فعل ينتهي بـ <b>s</b>.');
-  if (/\bcan\b|\bmust\b|\bshould\b|\bmight\b|\bcould\b|\bwould\b/.test(text))
-    hints.push('🔧 بعد الأفعال المساعدة يأتي الفعل في <b>المصدر بدون to</b>.');
-  if (/\bwant to\b|\bneed to\b|\blike to\b/.test(text))
-    hints.push('➡️ بعد <b>to</b> يأتي الفعل في المصدر.');
-  if (/\bthan\b/.test(text)) hints.push('⚖️ <b>than</b> تدل على <b>المقارنة</b> (comparative).');
-  if (/\bthe (most|best|worst)\b/.test(text)) hints.push('🏆 <b>the most / best</b> تدل على <b>التفضيل</b> (superlative).');
-  if (correct==='a'||correct==='an') hints.push('📝 <b>a</b> قبل الحرف الساكن، <b>an</b> قبل المتحرك (a,e,i,o,u).');
-  if (q.section==='listening') hints.push('🎧 سؤال استماع: اختر الرد الأنسب من حيث <b>المعنى والزمن</b>.');
-  if (!hints.length) hints.push('📌 اختر الإجابة الأقرب <b>معنى</b> و <b>تركيب نحوي</b> للجملة.');
+    hints.push('✅ شفت <b>already / just / since / for</b>؟ معناها الحدث بدأ قبل ومستمر → استخدم (have/has + v3) مثل have gone.');
+  if (/\b(he|she|it)\s/.test(text) && /\bs$/.test(correct))
+    hints.push('👤 الفاعل <b>he / she / it</b> يحتاج فعل ينتهي بـ <b>s</b> (he works, she goes).');
+  if (/\b(can|must|should|might|could|would)\s/.test(text))
+    hints.push('🔧 بعد <b>can / must / should</b> يجي الفعل <b>بدون s وبدون to</b> (he can go مو can goes).');
+  if (/\bwant to\b|\bneed to\b|\blike to\b|\btry to\b/.test(text))
+    hints.push('➡️ بعد <b>to</b> يجي الفعل في <b>شكله الأصلي</b> (to go, to eat — مو to goes).');
+  if (/\bthan\b/.test(text)) hints.push('⚖️ شفت <b>than</b>؟ معناها <b>مقارنة بين اثنين</b> → استخدم (bigger, faster, more + صفة).');
+  if (/\bthe (most|best|worst)\b/.test(text)) hints.push('🏆 شفت <b>the most / the best</b>؟ معناها <b>الأفضل من الكل</b> → استخدم (the biggest, the most + صفة).');
+  if (correct==='a'||correct==='an')
+    hints.push('📝 <b>a</b> قبل كلمة تبدأ بحرف ساكن (a car, a book). <b>an</b> قبل كلمة تبدأ بـ a,e,i,o,u (an apple, an hour).');
+  if (q.section==='listening')
+    hints.push('🎧 سؤال استماع: اختر الرد الأقرب لما قاله المتحدث من حيث <b>المعنى</b> و <b>الوقت</b>.');
+  if (!hints.length)
+    hints.push('📌 اقرأ الجملة كامل، ثم اختر الخيار اللي <b>معناه يكمل الجملة</b> بشكل طبيعي.');
   return hints.map(h=>`<div class="hint">${h}</div>`).join('');
 }
 
@@ -379,13 +440,16 @@ async function showHelp(ev){
     <div class="section"><b>السؤال بالعربي:</b><div class="ar" id="hQar">⏳ جاري الترجمة...</div></div>
     <div class="section"><b>الإجابة الصحيحة:</b> <span class="eng">${escapeHtml(correct)}</span>
       <div class="ar" id="hAar">⏳ جاري الترجمة...</div></div>
+    <div class="section"><b>مقارنة الخيارات:</b><div id="hOpts">⏳ ...</div></div>
     <div class="section"><b>سبب الاختيار:</b>${grammarHint(q)}</div>`;
   pop.style.display='block';
-  const [qar, aar] = await Promise.all([translate(q.en), translate(correct)]);
+  const [qar, aar, optsHtml] = await Promise.all([translate(q.en), translate(correct), optionsBreakdown(q)]);
   const qel = document.getElementById('hQar');
   const ael = document.getElementById('hAar');
+  const oel = document.getElementById('hOpts');
   if (qel) qel.textContent = qar || '—';
   if (ael) ael.textContent = aar || '—';
+  if (oel) oel.innerHTML = optsHtml;
 }
 
 function render(){
