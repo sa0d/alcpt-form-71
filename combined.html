@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <title>ALCPT — تدريب مجمّع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
   :root{
@@ -107,6 +110,9 @@
   .ans{display:flex;align-items:center;gap:8px}
   .ans .ansText{flex:1;direction:ltr;text-align:left}
   footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+  :root{--font-pro:"Readex Pro","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+  html,body,.ans,.en,.btn,.ansText,.mode,input,select,button,textarea{font-family:var(--font-pro) !important;-webkit-font-smoothing:antialiased;letter-spacing:.005em}
+  h1,h2,h3,h4{font-family:var(--font-pro) !important;letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -264,12 +270,22 @@ async function loadAll() {
         .catch(() => [])
     );
     const results = await Promise.all(promises);
-    ALL = results.flat();
+    let combined = results.flat();
+    // Deduplicate: same English text + same options = same question (keep first occurrence)
+    const seen = new Set();
+    const beforeDedup = combined.length;
+    combined = combined.filter(q => {
+      const key = (q.en||'').trim().toLowerCase() + '|' + (q.options||[]).map(o=>(o||'').trim().toLowerCase()).join('||');
+      if (seen.has(key)) return false;
+      seen.add(key); return true;
+    });
+    const dupsRemoved = beforeDedup - combined.length;
+    ALL = combined;
     if (MODE === 'reading') ALL = ALL.filter(q => q.section === 'reading');
     else if (MODE === 'listening') ALL = ALL.filter(q => q.section === 'listening');
     document.getElementById('loading').classList.add('hidden');
     document.getElementById('start').classList.remove('hidden');
-    document.getElementById('pageDesc').textContent = `${ALL.length} سؤال متوفر من ${FORMS.length} فورم`;
+    document.getElementById('pageDesc').textContent = `${ALL.length} سؤال فريد من ${FORMS.length} فورم${dupsRemoved?` (تم حذف ${dupsRemoved} مكرر)`:''}`;
   } catch(e) {
     document.getElementById('loading').innerHTML = `<div class="error">
       <b>⚠️ خطأ في تحميل الأسئلة.</b> شغّل خادم محلي أو افتح من GitHub Pages.<br>
@@ -332,16 +348,25 @@ function ttsClick(ev, text){
 // Translation + explanation
 const helpCache = JSON.parse(localStorage.getItem('helpCache_v1')||'{}');
 function saveHelpCache(){ try{ localStorage.setItem('helpCache_v1', JSON.stringify(helpCache)); }catch(e){} }
+function isBadTr(s){ return !s || /MYMEMORY|WARNING|QUERY LENGTH|TRANSLATE MORE/i.test(s); }
+Object.keys(helpCache).forEach(k=>{ if (isBadTr(helpCache[k])) delete helpCache[k]; });
+saveHelpCache();
 
 async function translate(text){
-  if (helpCache[text]) return helpCache[text];
+  if (helpCache[text] && !isBadTr(helpCache[text])) return helpCache[text];
   try {
-    const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ar`);
+    const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=${encodeURIComponent(text)}`);
+    const j = await r.json();
+    const t = (j?.[0]||[]).map(s=>s?.[0]||'').join('').trim();
+    if (t && !isBadTr(t)){ helpCache[text] = t; saveHelpCache(); return t; }
+  } catch(e){}
+  try {
+    const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ar&de=alcpt.study@gmail.com`);
     const j = await r.json();
     const t = j?.responseData?.translatedText || '';
-    if (t){ helpCache[text] = t; saveHelpCache(); }
-    return t;
-  } catch(e){ return ''; }
+    if (t && !isBadTr(t)){ helpCache[text] = t; saveHelpCache(); return t; }
+  } catch(e){}
+  return '';
 }
 
 // Detect word form from suffix
